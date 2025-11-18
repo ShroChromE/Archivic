@@ -1,0 +1,325 @@
+@font-face {
+    font-family: jua;
+    src: url(/assets/font/Jua-Regular.ttf);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: jua;
+    background-color: #f5f0e8;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 0;
+    flex: 1;
+    position: relative;
+    z-index: 10;
+    min-height: calc(100vh - 120px);
+}
+
+.leftProfile {
+    background-color: #f5f0e8;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 2px solid #44352E;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+}
+
+
+.leftProfile > img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid #44352E;
+    background-color: #FFF7EF; /* Added background for visibility */
+}
+
+.username {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.username h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #44352E;
+    margin-bottom: 8px;
+}
+
+.username p {
+    font-size: 14px;
+    color: #44352E;
+    text-decoration: underline;
+}
+
+.activity {
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.activity p {
+    font-size: 20px;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.favoriteBook {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.favoriteBook h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.bookFavorite {
+    background: #C4AC95;
+    width: 100%;
+    border: #44352E solid 2px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    min-height: 450px; /* Fixed height */
+}
+
+.bookImageFavorite {
+    width: 100%;
+    height: 280px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border: #44352E solid 2px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.bookImageFavorite img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upperFavorite {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    min-width: 0;
+    gap: 10px;
+}
+
+.upperTextFavorite {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.upperTextFavorite p:first-child {
+    font-weight: 600;
+    font-size: 18px;
+    color: #44352E;
+    margin-bottom: 4px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+}
+
+.upperTextFavorite p:last-child {
+    font-size: 14px;
+    color: #44352E;
+    font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lowerTextFavorite {
+    margin-top: auto;
+}
+
+.lowerTextFavorite p {
+    font-size: 14px;
+    color: #44352E;
+    font-weight: 500;
+}
+
+.likedBook {
+    background-color: #f5f0e8;
+    padding: 40px 30px;
+    overflow-y: auto;
+    height: 1045px;
+    position: relative;
+    z-index: 1;
+}
+
+.likedBook h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #44352E;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #44352E;
+}
+
+.books {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 40px;
+    padding: 20px 0;
+    padding-bottom: 60px;
+}
+
+.book {
+    background: #C4AC95;
+    border: #44352E solid 2px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    min-height: 500px;
+}
+
+.book:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.bookImage {
+    width: 100%;
+    height: 350px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border: #44352E solid 2px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.bookImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    min-width: 0;
+    gap: 10px;
+}
+
+.upperText {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.upperText p:first-child {
+    font-weight: 600;
+    font-size: 20px;
+    color: #44352E;
+    margin-bottom: 6px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+    max-height: 2.8em;
+}
+
+.upperText p:last-child {
+    font-size: 16px;
+    color: #44352E;
+    font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.favourite {
+    width: 50px;
+    height: 50px;
+    margin-left: 12px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+    display: flex;
+    align-items: center;
+    padding: 14px;
+    background-color: #FFF7EF;
+    border-color: #44352E;
+    border-style: solid;
+    border-radius: 100px;
+    border-width: 2px;
+    cursor: pointer;
+    box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.3);
+}
+
+.favourite:hover {
+    transform: scale(1.1);
+}
+
+.favourite:active {
+    transform: scale(1.0);
+}
+
+.favourite img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.lowerText {
+    margin-top: auto;
+    margin-bottom: 8px;
+}
+
+.lowerText p {
+    font-size: 14px;
+    color: #44352E;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
